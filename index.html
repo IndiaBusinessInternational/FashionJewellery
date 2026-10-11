@@ -526,6 +526,38 @@ body.reordering .rbar{display:flex;}
   .brand-txt b{font-size:14px;}
   .wrap{padding:11px 9px 90px;}
 }
+/* v2.19 (CEO 11 Oct 2026: "edge to edge with no padding" on phones — memory mobile-edge-to-edge-layout):
+   no outer gutter, full-bleed panels and tiles (no side border / radius / shadow), 10px inner side padding
+   (top bar 8px), page never wider than the screen. Only spacing changes; tablet and desktop unchanged. */
+@media(max-width:640px){
+  html,body{overflow-x:clip;}   /* clip, not hidden: hidden breaks the sticky top bar */
+  .wrap{padding:8px 0 90px;}
+  .topbar{padding-left:8px;padding-right:8px;}
+  .setup,.toolbar,.alertbar,.kpi,.card,.tblwrap,.empty{
+    border-radius:0;border-left:0;border-right:0;box-shadow:none;
+  }
+  .setup,.toolbar,.alertbar,.kpi,.card,.empty,.logrow{overflow-wrap:anywhere;}
+  .btn,select,.pill,.sku{overflow-wrap:normal;}   /* a button label never breaks mid-word ("Sho / w") */
+  .alertbar .btn{flex:none;}
+  .setup{padding:12px 10px;margin-bottom:8px;}
+  .setup ol{margin-left:18px;}
+  .toolbar{padding:10px;margin-bottom:8px;}
+  .alertbar{padding:10px;margin-bottom:8px;}
+  .kpis{gap:6px;margin-bottom:8px;}
+  .kpi{padding:11px 10px;}
+  .grid{gap:6px;}
+  .card:hover{transform:none;}
+  .cbody{padding:10px;}
+  .empty{padding:48px 10px;}
+  footer{padding-left:10px;padding-right:10px;}
+  /* dialogs: same rule — the box spans the screen, its content keeps 10px */
+  .overlay{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+  .modal{border-radius:0;border-left:0;border-right:0;}
+  .mhead,.mfoot{padding-left:10px;padding-right:10px;}
+  .mbody{padding:14px 10px;}
+  .drawer .dbody{padding:10px;}
+  .rbar{padding-left:10px;padding-right:10px;}
+}
 @media print{
   .topbar,.toolbar,.fab,.drawer,.scrim,#toasts,.alertbar,.cedit,.qbtn,.rbar,.rmove,.rpos{display:none!important;}
   body{background:#fff;color:#000;}
@@ -551,7 +583,7 @@ body.reordering .rbar{display:flex;}
       <small>Imitation Jewellery Stock</small>
     </div>
   </div>
-  <span class="ver-badge" id="verBadge" title="Version and server status">v2.18</span>
+  <span class="ver-badge" id="verBadge" title="Version and server status">v2.19</span>
   <span class="spacer"></span>
   <button class="icon-btn" id="syncBtn" title="Sync sales (IBI Order Processing) and returns (IBI Returns Logger)">&#8635;</button>
   <button class="icon-btn" id="themeBtn" title="Light / dark">&#9680;</button>
@@ -624,7 +656,7 @@ body.reordering .rbar{display:flex;}
 </div>
 
 <footer>
-  <b>IBI Fashion Jewellery v2.18</b> &middot; India Business International<br>
+  <b>IBI Fashion Jewellery v2.19</b> &middot; India Business International<br>
   Served from this laptop &middot; records kept locally in <b>Backend\data\</b>.<br>
   Stock is deducted automatically when a sale is saved in <b>IBI Order Processing</b>.<br>
   <span id="footStat"></span>
@@ -877,7 +909,7 @@ body.reordering .rbar{display:flex;}
     <button class="ditem" id="dTrash"><span class="di">&#9851;</span><span>Recently Deleted<small>Put a deleted product back</small></span></button>
     <button class="ditem" id="dBaseline"><span class="di">&#9878;</span><span>Reset Sale-Sync Baseline<small>Re-mark today as the starting point</small></span></button>
     <div style="margin-top:14px;padding:11px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);font-size:11px;color:var(--text-muted);line-height:1.7;word-break:break-word;">
-      <b style="color:var(--cyan);">Version v2.18</b> &middot; this laptop is the server<br>
+      <b style="color:var(--cyan);">Version v2.19</b> &middot; this laptop is the server<br>
       <span id="dPing">Server: checking…</span>
     </div>
   </div>
@@ -891,7 +923,7 @@ body.reordering .rbar{display:flex;}
    IBI FASHION JEWELLERY  —  front end
    Version badge lives in: .ver-badge, footer, drawer "Version" line, sw.js
    ═══════════════════════════════════════════════════════════════════════════ */
-var APP_VERSION = "v2.18";
+var APP_VERSION = "v2.19";
 
 /* The laptop is the server. This page is served by Backend\server.js, so the
    API is same-origin — there is nothing to configure and no cloud backend.
