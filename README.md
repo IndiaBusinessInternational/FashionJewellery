@@ -1,4 +1,4 @@
-# IBI Fashion Jewellery v2.20
+# IBI Fashion Jewellery v2.21
 
 Imitation / fashion jewellery stock register for **India Business International** —
 photos, quantities and wholesale prices, with stock **deducted automatically when a
@@ -157,7 +157,11 @@ internet — it was, until testing against the real tunnel caught it. Keep that 
 ever touch `isLocal()`.
 
 The social-preview banner, favicon and manifest stay public even with a PIN set, so a
-shared link still shows a proper card.
+shared link still shows a proper card. **v2.21 (27 Oct 2026):** link-preview robots
+(WhatsApp, Facebook, X, Telegram, LinkedIn, Google…) get HTTP 200 and a preview page with
+only the app name, one line and the 1200×630 `og-banner.jpg` (under 300 KB,
+`og:image:type` image/jpeg) instead of the 401 login page; `og-banner.jpg` and
+`ibi-share.js` are public. A Share button sits in the top bar (`ibi-share.js` v1.0).
 
 ⚠ **Never mark a gated response `Cache-Control: public`.** Cloudflare is a shared cache and
 will happily store anything so labelled, then serve it to callers who never passed the PIN —

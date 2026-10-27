@@ -1,7 +1,7 @@
 /* IBI Fashion Jewellery — service worker
    Bump CACHE on every release so a stale copy never outlives a deploy. */
-const CACHE = 'ibi-fashion-jewellery-v2.20';
-const ASSETS = ['./index.html', './manifest.json'];
+const CACHE = 'ibi-fashion-jewellery-v2.21';
+const ASSETS = ['./index.html', './manifest.json', './ibi-share.js'];
 
 self.addEventListener('install', e => {
   // cache:'reload' — a plain addAll() goes through the HTTP cache, so a version

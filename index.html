@@ -11,10 +11,11 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="India Business International">
 <meta property="og:title" content="IBI Fashion Jewellery">
+<meta property="og:image:secure_url" content="https://jewellery.indiabusinessinternational.online/og-banner.jpg">
 <meta property="og:description" content="Imitation & fashion jewellery stock register — photos, quantities and wholesale prices, with stock deducted automatically when an order is processed.">
 <meta property="og:url" content="https://jewellery.indiabusinessinternational.online/">
-<meta property="og:image" content="https://jewellery.indiabusinessinternational.online/og-banner.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://jewellery.indiabusinessinternational.online/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="IBI Fashion Jewellery — India Business International">
@@ -22,7 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="IBI Fashion Jewellery">
 <meta name="twitter:description" content="Imitation & fashion jewellery stock register — photos, quantities and wholesale prices, with stock deducted automatically when an order is processed.">
-<meta name="twitter:image" content="https://jewellery.indiabusinessinternational.online/og-banner.png">
+<meta name="twitter:image" content="https://jewellery.indiabusinessinternational.online/og-banner.jpg">
+<script src="ibi-share.js" defer data-slot=".topbar"></script>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
@@ -583,7 +585,7 @@ body.reordering .rbar{display:flex;}
       <small>Imitation Jewellery Stock</small>
     </div>
   </div>
-  <span class="ver-badge" id="verBadge" title="Version and server status">v2.20</span>
+  <span class="ver-badge" id="verBadge" title="Version and server status">v2.21</span>
   <span class="spacer"></span>
   <button class="icon-btn" id="syncBtn" title="Sync sales (IBI Order Processing) and returns (IBI Returns Logger)">&#8635;</button>
   <button class="icon-btn" id="themeBtn" title="Light / dark">&#9680;</button>
@@ -656,7 +658,7 @@ body.reordering .rbar{display:flex;}
 </div>
 
 <footer>
-  <b>IBI Fashion Jewellery v2.20</b> &middot; India Business International<br>
+  <b>IBI Fashion Jewellery v2.21</b> &middot; India Business International<br>
   Served from this laptop &middot; records kept locally in <b>Backend\data\</b>.<br>
   Stock is deducted automatically when a sale is saved in <b>IBI Order Processing</b>.<br>
   <span id="footStat"></span>
@@ -909,7 +911,7 @@ body.reordering .rbar{display:flex;}
     <button class="ditem" id="dTrash"><span class="di">&#9851;</span><span>Recently Deleted<small>Put a deleted product back</small></span></button>
     <button class="ditem" id="dBaseline"><span class="di">&#9878;</span><span>Reset Sale-Sync Baseline<small>Re-mark today as the starting point</small></span></button>
     <div style="margin-top:14px;padding:11px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);font-size:11px;color:var(--text-muted);line-height:1.7;word-break:break-word;">
-      <b style="color:var(--cyan);">Version v2.20</b> &middot; this laptop is the server<br>
+      <b style="color:var(--cyan);">Version v2.21</b> &middot; this laptop is the server<br>
       <span id="dPing">Server: checking…</span>
     </div>
   </div>
@@ -923,7 +925,7 @@ body.reordering .rbar{display:flex;}
    IBI FASHION JEWELLERY  —  front end
    Version badge lives in: .ver-badge, footer, drawer "Version" line, sw.js
    ═══════════════════════════════════════════════════════════════════════════ */
-var APP_VERSION = "v2.20";
+var APP_VERSION = "v2.21";
 
 /* The laptop is the server. This page is served by Backend\server.js, so the
    API is same-origin — there is nothing to configure and no cloud backend.
