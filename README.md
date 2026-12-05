@@ -1,4 +1,6 @@
-# IBI Fashion Jewellery v2.22
+# IBI Fashion Jewellery v2.23
+
+**v2.23 (5 Dec 2026):** The CEO PIN box is a plain text box drawn as dots, so Chrome never offers to save or autofill the PIN (in v2.18/v2.22 Chrome treated it as a login and filled "CEO PIN" into the search box).
 
 **v2.22 (5 Dec 2026): CEO lock.** Signing in with the access PIN now means VIEW. Adding, editing, +/-, adjusting, re-arranging, deleting, restoring, the sale-sync baseline and opening the data folder need the CEO PIN, entered by tapping the version number (checked by IBI CEO Auth). The laptop server re-checks the CEO token on every change; a browser on the laptop itself is view-only too. Claude scripts on the laptop send the machine `serviceKey` from config.json. The stock log's Source shows who (app · CEO / app · Claude script).
 

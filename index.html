@@ -115,7 +115,7 @@ body.ceo .viewchip{display:none;}
 .ceo-pin-icon{font-size:32px;margin-bottom:6px;}
 .ceo-pin-title{font-size:18px;font-weight:800;margin:0 0 4px;}
 .ceo-pin-sub{font-size:13px;color:var(--text-muted);margin:0 0 18px;line-height:1.5;}
-.ceo-pin-input{width:100%;padding:13px 14px;border:1px solid var(--border-strong);border-radius:10px;background:transparent;color:inherit;font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box;}
+.ceo-pin-input{-webkit-text-security:disc;text-security:disc;width:100%;padding:13px 14px;border:1px solid var(--border-strong);border-radius:10px;background:transparent;color:inherit;font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box;}
 .ceo-pin-input:focus{border-color:var(--cyan);}
 .ceo-pin-error{display:none;color:var(--bad);font-size:13px;margin-top:10px;font-weight:700;}
 .ceo-pin-actions{display:flex;gap:10px;margin-top:18px;}
@@ -604,7 +604,7 @@ body.reordering .rbar{display:flex;}
       <small>Imitation Jewellery Stock</small>
     </div>
   </div>
-  <span class="ver-badge" id="verBadge" title="">v2.22</span>
+  <span class="ver-badge" id="verBadge" title="">v2.23</span>
   <span class="viewchip" title="You can view the register. Only the CEO can change it.">View only</span>
   <span class="spacer"></span>
   <button class="icon-btn" id="syncBtn" title="Sync sales (IBI Order Processing) and returns (IBI Returns Logger)">&#8635;</button>
@@ -639,7 +639,7 @@ body.reordering .rbar{display:flex;}
   <!-- Toolbar -->
   <div class="toolbar">
     <div class="search"><span>&#128269;</span>
-      <input id="q" placeholder="Search name, SKU, category, colour, supplier…" autocomplete="off">
+      <input id="q" type="search" name="fj-search" placeholder="Search name, SKU, category, colour, supplier…" autocomplete="off" data-lpignore="true" data-form-type="other">
     </div>
     <select id="fCat"><option value="">All categories</option></select>
     <select id="fStatus">
@@ -678,7 +678,7 @@ body.reordering .rbar{display:flex;}
 </div>
 
 <footer>
-  <b>IBI Fashion Jewellery v2.22</b> &middot; India Business International<br>
+  <b>IBI Fashion Jewellery v2.23</b> &middot; India Business International<br>
   Served from this laptop &middot; records kept locally in <b>Backend\data\</b>.<br>
   Stock is deducted automatically when a sale is saved in <b>IBI Order Processing</b>.<br>
   <span id="footStat"></span>
@@ -921,7 +921,7 @@ body.reordering .rbar{display:flex;}
     <div class="ceo-pin-icon">&#128272;</div>
     <h3 class="ceo-pin-title" id="ceoPinTitle">CEO Access</h3>
     <p class="ceo-pin-sub">Enter the CEO PIN to add, edit, adjust, re-arrange, delete or restore products.</p>
-    <input type="password" id="ceoPinInput" class="ceo-pin-input" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="&bull;&bull;&bull;&bull;" aria-label="CEO PIN">
+    <input type="text" id="ceoPinInput" name="ibi-ceo-code" class="ceo-pin-input" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" maxlength="32" placeholder="&bull;&bull;&bull;&bull;" aria-label="CEO PIN">
     <div class="ceo-pin-error" id="ceoPinError" role="alert">Incorrect PIN. Try again.</div>
     <div class="ceo-pin-actions">
       <button type="button" class="btn ghost" id="ceoPinCancel">Cancel</button>
@@ -946,7 +946,7 @@ body.reordering .rbar{display:flex;}
     <button class="ditem ceo-only" id="dTrash"><span class="di">&#9851;</span><span>Recently Deleted<small>Put a deleted product back</small></span></button>
     <button class="ditem ceo-only" id="dBaseline"><span class="di">&#9878;</span><span>Reset Sale-Sync Baseline<small>Re-mark today as the starting point</small></span></button>
     <div style="margin-top:14px;padding:11px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);font-size:11px;color:var(--text-muted);line-height:1.7;word-break:break-word;">
-      <b style="color:var(--cyan);">Version v2.22</b> &middot; this laptop is the server<br>
+      <b style="color:var(--cyan);">Version v2.23</b> &middot; this laptop is the server<br>
       <span id="dPing">Server: checking…</span>
     </div>
   </div>
@@ -960,7 +960,7 @@ body.reordering .rbar{display:flex;}
    IBI FASHION JEWELLERY  —  front end
    Version badge lives in: .ver-badge, footer, drawer "Version" line, sw.js
    ═══════════════════════════════════════════════════════════════════════════ */
-var APP_VERSION = "v2.22";
+var APP_VERSION = "v2.23";
 var CEO_AUTH_URL = "https://script.google.com/macros/s/AKfycbxIW4j7m51JjX6yt38-a1X6XrDRyZp3czMYN8eXECfP9H2twjfrgLaozWCCl843AgWo0g/exec";
 var CEO_SS_KEY = 'ibi_fj_ceo_token';
 var ceoOn = false, ceoToken = '';
@@ -1262,6 +1262,8 @@ document.addEventListener('keydown', function(e){
 
 /* ═══ LOAD ═══════════════════════════════════════════════ */
 function boot(){
+  /* v2.23: an old Chrome autofill could have dropped text in the search box; start clean. */
+  setTimeout(function(){ if($('q').value){ $('q').value=''; if(typeof applyFilters==='function') applyFilters(); } }, 800);
   applyCeo();   // v2.22: show or hide the CEO-only controls
   fillSelect($('pCategory'), CATEGORIES, 'Uncategorised');
   fillSelect($('pMaterial'), MATERIALS, '—');
