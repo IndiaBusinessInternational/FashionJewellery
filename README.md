@@ -1,4 +1,6 @@
-# IBI Fashion Jewellery v2.21
+# IBI Fashion Jewellery v2.22
+
+**v2.22 (5 Dec 2026): CEO lock.** Signing in with the access PIN now means VIEW. Adding, editing, +/-, adjusting, re-arranging, deleting, restoring, the sale-sync baseline and opening the data folder need the CEO PIN, entered by tapping the version number (checked by IBI CEO Auth). The laptop server re-checks the CEO token on every change; a browser on the laptop itself is view-only too. Claude scripts on the laptop send the machine `serviceKey` from config.json. The stock log's Source shows who (app · CEO / app · Claude script).
 
 Imitation / fashion jewellery stock register for **India Business International** —
 photos, quantities and wholesale prices, with stock **deducted automatically when a

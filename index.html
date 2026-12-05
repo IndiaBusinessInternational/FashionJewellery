@@ -103,6 +103,24 @@ body{
 }
 .ver-badge.owner{background:linear-gradient(135deg,rgba(233,185,73,.35),rgba(233,185,73,.15));color:var(--gold);border-color:rgba(233,185,73,.6);}
 .spacer{flex:1;}
+/* v2.22 CEO LOCK: signed-in staff VIEW; changes need the CEO PIN (tap the version number) */
+body:not(.ceo) .ceo-only{display:none!important;}
+body.ceo .ver-badge{box-shadow:0 0 6px 1px rgba(0,197,255,.9);}
+.viewchip{flex:none;font-size:12px;font-weight:700;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:3px 9px;}
+body.ceo .viewchip{display:none;}
+#prodOverlay.ro #pSave,#prodOverlay.ro #pDelete{display:none!important;}
+.ceo-pin-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,10,18,.72);backdrop-filter:blur(4px);padding:20px;}
+.ceo-pin-box{width:100%;max-width:340px;background:var(--bg2);border:1px solid var(--border-strong);border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:center;}
+.ceo-pin-icon{font-size:32px;margin-bottom:6px;}
+.ceo-pin-title{font-size:18px;font-weight:800;margin:0 0 4px;}
+.ceo-pin-sub{font-size:13px;color:var(--text-muted);margin:0 0 18px;line-height:1.5;}
+.ceo-pin-input{width:100%;padding:13px 14px;border:1px solid var(--border-strong);border-radius:10px;background:transparent;color:inherit;font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box;}
+.ceo-pin-input:focus{border-color:var(--cyan);}
+.ceo-pin-error{display:none;color:var(--bad);font-size:13px;margin-top:10px;font-weight:700;}
+.ceo-pin-actions{display:flex;gap:10px;margin-top:18px;}
+.ceo-pin-actions .btn{flex:1;min-height:44px;}
+@keyframes ceo-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.ceo-shake{animation:ceo-shake .4s ease;}
 .icon-btn{
   display:inline-flex;align-items:center;justify-content:center;
   width:36px;height:36px;border-radius:10px;cursor:pointer;flex:none;
@@ -585,7 +603,8 @@ body.reordering .rbar{display:flex;}
       <small>Imitation Jewellery Stock</small>
     </div>
   </div>
-  <span class="ver-badge" id="verBadge" title="Version and server status">v2.21</span>
+  <span class="ver-badge" id="verBadge" title="">v2.22</span>
+  <span class="viewchip" title="You can view the register. Only the CEO can change it.">View only</span>
   <span class="spacer"></span>
   <button class="icon-btn" id="syncBtn" title="Sync sales (IBI Order Processing) and returns (IBI Returns Logger)">&#8635;</button>
   <button class="icon-btn" id="themeBtn" title="Light / dark">&#9680;</button>
@@ -641,13 +660,13 @@ body.reordering .rbar{display:flex;}
       <option value="custom">Custom order</option>
     </select>
     <button class="btn ghost" id="viewBtn" title="Grid / table">&#9638; Table</button>
-    <button class="btn primary" id="addBtn">+ Add Product</button>
+    <button class="btn primary ceo-only" id="addBtn">+ Add Product</button>
   </div>
 
   <div id="listArea"></div>
 </div>
 
-<button class="fab" id="fab">&#43; Add</button>
+<button class="fab ceo-only" id="fab">&#43; Add</button>
 
 <!-- Pinned action bar for re-arrange mode. Same lesson as the modals: the
      primary action must never sit below the fold on a phone. -->
@@ -658,7 +677,7 @@ body.reordering .rbar{display:flex;}
 </div>
 
 <footer>
-  <b>IBI Fashion Jewellery v2.21</b> &middot; India Business International<br>
+  <b>IBI Fashion Jewellery v2.22</b> &middot; India Business International<br>
   Served from this laptop &middot; records kept locally in <b>Backend\data\</b>.<br>
   Stock is deducted automatically when a sale is saved in <b>IBI Order Processing</b>.<br>
   <span id="footStat"></span>
@@ -895,6 +914,21 @@ body.reordering .rbar{display:flex;}
   </div>
 </div>
 
+<!-- ══ CEO PIN (v2.22) — opened by tapping the version number ══ -->
+<div class="ceo-pin-overlay" id="ceoPinModal" role="dialog" aria-modal="true" aria-labelledby="ceoPinTitle">
+  <div class="ceo-pin-box" id="ceoPinBox">
+    <div class="ceo-pin-icon">&#128272;</div>
+    <h3 class="ceo-pin-title" id="ceoPinTitle">CEO Access</h3>
+    <p class="ceo-pin-sub">Enter the CEO PIN to add, edit, adjust, re-arrange, delete or restore products.</p>
+    <input type="password" id="ceoPinInput" class="ceo-pin-input" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="&bull;&bull;&bull;&bull;" aria-label="CEO PIN">
+    <div class="ceo-pin-error" id="ceoPinError" role="alert">Incorrect PIN. Try again.</div>
+    <div class="ceo-pin-actions">
+      <button type="button" class="btn ghost" id="ceoPinCancel">Cancel</button>
+      <button type="button" class="btn primary" id="ceoPinSubmit">Unlock</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══ DRAWER ══ -->
 <div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer">
@@ -902,16 +936,16 @@ body.reordering .rbar{display:flex;}
   <div class="dbody">
     <button class="ditem" id="dSync"><span class="di">&#8635;</span><span>Sync Sales &amp; Returns Now<small>Orders take stock off · Good returns put it back</small></span></button>
     <button class="ditem" id="dLog"><span class="di">&#128220;</span><span>Stock Movement Log<small>Every change, with who and why</small></span></button>
-    <button class="ditem" id="dReorder"><span class="di">&#8645;</span><span>Re-arrange Products<small>Drag cards into your own order — saved for every device</small></span></button>
+    <button class="ditem ceo-only" id="dReorder"><span class="di">&#8645;</span><span>Re-arrange Products<small>Drag cards into your own order — saved for every device</small></span></button>
     <button class="ditem" id="dCsv"><span class="di">&#11015;</span><span>Export CSV<small>Full register as a spreadsheet</small></span></button>
     <button class="ditem" id="dXlsx"><span class="di">&#128202;</span><span>Export Product Names (Excel)<small>Current filtered list as an .xlsx workbook</small></span></button>
     <button class="ditem" id="dPrint"><span class="di">&#128424;</span><span>Print / Save PDF<small>Current filtered list</small></span></button>
-    <button class="ditem" id="dFolder"><span class="di">&#128193;</span><span>Open Data Folder<small>Backend\data\ on this laptop — the real records</small></span></button>
+    <button class="ditem ceo-only" id="dFolder"><span class="di">&#128193;</span><span>Open Data Folder<small>Backend\data\ on this laptop — the real records</small></span></button>
     <a class="ditem" href="https://orders.indiabusinessinternational.online/" target="_blank" rel="noopener"><span class="di">&#128230;</span><span>IBI Order Processing<small>Where sales are recorded</small></span></a>
-    <button class="ditem" id="dTrash"><span class="di">&#9851;</span><span>Recently Deleted<small>Put a deleted product back</small></span></button>
-    <button class="ditem" id="dBaseline"><span class="di">&#9878;</span><span>Reset Sale-Sync Baseline<small>Re-mark today as the starting point</small></span></button>
+    <button class="ditem ceo-only" id="dTrash"><span class="di">&#9851;</span><span>Recently Deleted<small>Put a deleted product back</small></span></button>
+    <button class="ditem ceo-only" id="dBaseline"><span class="di">&#9878;</span><span>Reset Sale-Sync Baseline<small>Re-mark today as the starting point</small></span></button>
     <div style="margin-top:14px;padding:11px;border-radius:11px;background:var(--bg2);border:1px solid var(--border);font-size:11px;color:var(--text-muted);line-height:1.7;word-break:break-word;">
-      <b style="color:var(--cyan);">Version v2.21</b> &middot; this laptop is the server<br>
+      <b style="color:var(--cyan);">Version v2.22</b> &middot; this laptop is the server<br>
       <span id="dPing">Server: checking…</span>
     </div>
   </div>
@@ -925,7 +959,63 @@ body.reordering .rbar{display:flex;}
    IBI FASHION JEWELLERY  —  front end
    Version badge lives in: .ver-badge, footer, drawer "Version" line, sw.js
    ═══════════════════════════════════════════════════════════════════════════ */
-var APP_VERSION = "v2.21";
+var APP_VERSION = "v2.22";
+var CEO_AUTH_URL = "https://script.google.com/macros/s/AKfycbxIW4j7m51JjX6yt38-a1X6XrDRyZp3czMYN8eXECfP9H2twjfrgLaozWCCl843AgWo0g/exec";
+var CEO_SS_KEY = 'ibi_fj_ceo_token';
+var ceoOn = false, ceoToken = '';
+function tokenAlive(t){ var m = String(t || '').match(/^(\d+)\./); return !!m && Date.now() < (+m[1] - 60000); }
+try { var _t = sessionStorage.getItem(CEO_SS_KEY); if(tokenAlive(_t)){ ceoOn = true; ceoToken = _t; } } catch(e){}
+function applyCeo(){
+  document.body.classList.toggle('ceo', ceoOn);
+  var vb = document.getElementById('verBadge'); if(vb) vb.title = ceoOn ? 'CEO mode — tap to lock' : '';
+  if(typeof renderAll === 'function' && typeof products !== 'undefined') { try { renderAll(); } catch(e){} }
+}
+function ceoLock(say){
+  ceoOn = false; ceoToken = '';
+  try { sessionStorage.removeItem(CEO_SS_KEY); } catch(e){}
+  if(typeof reorderOn !== 'undefined' && reorderOn && typeof closeTop === 'function') { try { closeTop('reorder'); } catch(e){} }
+  applyCeo();
+  if(say) toast('Locked — view only.', 'ok', 2500);
+}
+function requireCeo(){ if(ceoOn && tokenAlive(ceoToken)) return true; if(ceoOn) ceoLock(false); ceoUnlock(); return false; }
+function ceoUnlock(){
+  if(ceoOn){ if(confirm('CEO mode is on. Lock it now (view only)?')) ceoLock(true); return; }
+  document.getElementById('ceoPinInput').value = '';
+  document.getElementById('ceoPinError').style.display = 'none';
+  document.getElementById('ceoPinModal').style.display = 'flex';
+  setTimeout(function(){ try { document.getElementById('ceoPinInput').focus(); } catch(e){} }, 40);
+}
+function closeCeoPin(){ document.getElementById('ceoPinModal').style.display = 'none'; }
+function ceoPinErr(msg){
+  var err = document.getElementById('ceoPinError'), box = document.getElementById('ceoPinBox');
+  err.textContent = msg; err.style.display = 'block';
+  box.classList.remove('ceo-shake'); void box.offsetWidth; box.classList.add('ceo-shake');
+}
+function submitCeoPin(){
+  var inp = document.getElementById('ceoPinInput'), btn = document.getElementById('ceoPinSubmit');
+  var pin = String(inp.value || '').trim();
+  if(!pin){ ceoPinErr('Enter the PIN.'); return; }
+  btn.disabled = true; btn.textContent = 'Checking…';
+  fetch(CEO_AUTH_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action:'verifyCeo', pin: pin }) })
+    .then(function(r){ return r.json(); })
+    .then(function(res){
+      btn.disabled = false; btn.textContent = 'Unlock';
+      if(!res || !res.ok){
+        /* A lockout or an unconfigured service must not read as a wrong PIN. */
+        ceoPinErr((res && res.code && res.code !== 'incorrect' && res.error) ? res.error : 'Incorrect PIN. Try again.');
+        inp.value = ''; inp.focus(); return;
+      }
+      ceoOn = true; ceoToken = res.token;
+      try { sessionStorage.setItem(CEO_SS_KEY, ceoToken); } catch(e){}
+      closeCeoPin(); applyCeo();
+      toast('CEO mode — you can add, edit, adjust and delete.', 'ok', 3500);
+    })
+    .catch(function(){
+      btn.disabled = false; btn.textContent = 'Unlock';
+      ceoPinErr('Could not reach the PIN service. Check the internet and try again.');
+    });
+}
 
 /* The laptop is the server. This page is served by Backend\server.js, so the
    API is same-origin — there is nothing to configure and no cloud backend.
@@ -1012,9 +1102,21 @@ function toast(msg, kind, ms){
 }
 
 /* Same-origin call to the laptop's own server — no CORS, no keys, no cloud. */
+var CEO_WRITE = { add:1, update:1, adjust:1, reorder:1, 'delete':1, restoreDeleted:1, openDataFolder:1 };
 function api(action, payload){
   var body = payload || {};
   body.action = action;
+  var isWrite = CEO_WRITE[action] || (action === 'syncOrders' && body.baseline);
+  if(isWrite){
+    if(!ceoOn){ ceoUnlock(); return Promise.resolve({ ok:false, code:'ceo', error:'View only — the CEO PIN is needed for changes.' }); }
+    body.ceoToken = ceoToken;
+  }
+  return apiRaw(body).then(function(r){
+    if(isWrite && r && r.code === 'ceo'){ ceoLock(false); r.error = 'CEO session ended — tap the version number and enter the PIN again.'; }
+    return r;
+  });
+}
+function apiRaw(body){
   return fetch(API_PATH, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -1159,6 +1261,7 @@ document.addEventListener('keydown', function(e){
 
 /* ═══ LOAD ═══════════════════════════════════════════════ */
 function boot(){
+  applyCeo();   // v2.22: show or hide the CEO-only controls
   fillSelect($('pCategory'), CATEGORIES, 'Uncategorised');
   fillSelect($('pMaterial'), MATERIALS, '—');
   buildNamePicks();
@@ -1407,11 +1510,11 @@ function cardHtml(p){
         + (p.retail !== '' ? '<span class="mrp">' + money(p.retail) + '</span>' : '')
       + '</div>'
       + '<div class="qtyrow">'
-        + '<button class="qbtn" data-act="minus" title="Remove one">&minus;</button>'
+        + '<button class="qbtn ceo-only" data-act="minus" title="Remove one">&minus;</button>'
         + '<div class="qval" data-act="adjust" title="Adjust stock">' + p.qty + '<small>IN STOCK</small></div>'
-        + '<button class="qbtn" data-act="plus" title="Add one">&plus;</button>'
+        + '<button class="qbtn ceo-only" data-act="plus" title="Add one">&plus;</button>'
       + '</div>'
-      + '<button class="cedit" data-act="edit">Edit details</button>'
+      + '<button class="cedit" data-act="edit">' + (ceoOn ? 'Edit details' : 'View details') + '</button>'
     + '</div></div>';
 }
 
@@ -1473,6 +1576,7 @@ $('listArea').addEventListener('click', function(e){
   if(!p) return;
   var actEl = e.target.closest('[data-act]');
   var act = actEl ? actEl.getAttribute('data-act') : (host.tagName === 'TR' ? 'edit' : '');
+  if((act === 'plus' || act === 'minus' || act === 'adjust') && !requireCeo()) return;   // v2.22 view only
   if(act === 'plus')       quickAdjust(p, +1);
   else if(act === 'minus') quickAdjust(p, -1);
   else if(act === 'adjust')openAdjust(p);
@@ -1826,7 +1930,7 @@ $('rSave').onclick = function(){
     toast('Could not save the order.<br><small>' + esc(err.message) + '</small>', 'err');
   });
 };
-$('dReorder').onclick = function(){ drawer(false); enterReorder(); };
+$('dReorder').onclick = function(){ drawer(false); if(requireCeo()) enterReorder(); };
 
 $('q').addEventListener('input', applyFilters);
 $('fCat').addEventListener('change', applyFilters);
@@ -1889,8 +1993,17 @@ function openProduct(p){
   });
   markNamePick();
   updateMargin();
+  /* v2.22 — staff see the details but cannot change them. */
+  var ro = !ceoOn;
+  $('prodOverlay').classList.toggle('ro', ro);
+  if(ro) $('prodTitle').textContent = 'Product Details';
+  var fields = $('prodOverlay').querySelectorAll('.mbody input, .mbody select, .mbody textarea, .mbody button');
+  for(var fi = 0; fi < fields.length; fi++){
+    if(fields[fi].type === 'hidden') continue;
+    fields[fi].disabled = ro;
+  }
   openLayer('prodOverlay');
-  setTimeout(function(){ $('pName').focus(); }, 60);
+  if(!ro) setTimeout(function(){ $('pName').focus(); }, 60);
 }
 function isoDate(v){
   if(!v) return '';
@@ -2093,8 +2206,8 @@ $('pDelete').onclick = function(){
   }).catch(function(err){ loading(false); toast('Network error: ' + esc(err.message), 'err'); });
 };
 
-$('addBtn').onclick = function(){ openProduct(null); };
-$('fab').onclick     = function(){ openProduct(null); };
+$('addBtn').onclick = function(){ if(requireCeo()) openProduct(null); };
+$('fab').onclick     = function(){ if(requireCeo()) openProduct(null); };
 
 /* ═══ STOCK ADJUST ═══════════════════════════════════════ */
 function quickAdjust(p, delta){
@@ -2377,10 +2490,18 @@ $('dFolder').onclick = function(){
 };
 
 /* ═══ VERSION BADGE ══════════════════════════════════════ */
-/* There is ONE PIN — the sign-in PIN — and nothing behind a second one, so the
-   badge no longer unlocks anything; it just reports what is running. */
-$('verBadge').onclick = function(){
-  toast('IBI Fashion Jewellery <b>' + APP_VERSION + '</b><br>' + esc($('dPing').textContent), 'ok', 5000);
+/* v2.22 CEO LOCK (Founder, 5 Dec 2026): "only CEO should be able to update, edit,
+   delete or modify any data. All others should just only view it. Put a CEO PIN
+   just hidden under version number". Signing in (access PIN) = view. Tapping the
+   version number asks for the CEO PIN, checked by IBI CEO Auth (the one CEO PIN of
+   every IBI app); only the signed token it returns is kept, in sessionStorage, so
+   closing the tab locks. The laptop server re-checks that token on every change. */
+$('verBadge').onclick = function(){ ceoUnlock(); };
+$('ceoPinCancel').onclick = closeCeoPin;
+$('ceoPinSubmit').onclick = submitCeoPin;
+$('ceoPinInput').onkeydown = function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); submitCeoPin(); }
+  else if(e.key === 'Escape'){ closeCeoPin(); }
 };
 
 $('dBaseline').onclick = function(){
